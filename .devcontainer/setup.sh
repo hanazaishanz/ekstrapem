@@ -1,5 +1,9 @@
 #!/bin/bash
 
+# Pastikan Git dan gh memakai kredensial penuh milik siswa (bukan token terbatas kontainer)
+unset GITHUB_TOKEN
+gh auth setup-git
+
 REPO_NAME="ekstrapem"
 STUDENT_USER=$(gh api user -q .login)
 FULL_REPO="$STUDENT_USER/$REPO_NAME"
@@ -23,6 +27,7 @@ git branch --set-upstream-to=origin/main main
 sudo tee /usr/local/bin/kumpul > /dev/null << 'EOF'
 #!/bin/bash
 cd /workspaces/ekstrapem || exit 1
+unset GITHUB_TOKEN
 
 if [[ -z $(git status --porcelain) ]]; then
     echo "ℹ️ Tidak ada perubahan file baru untuk dikumpulkan."
