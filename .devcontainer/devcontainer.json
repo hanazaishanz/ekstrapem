@@ -2,21 +2,14 @@
   "name": "Ekskul Pemrograman Web",
   "image": "mcr.microsoft.com/devcontainers/universal:2",
   "postCreateCommand": "bash .devcontainer/setup.sh",
+  "remoteEnv": {
+    "GITHUB_TOKEN": ""
+  },
   "customizations": {
     "vscode": {
       "extensions": [
         "ritwickdey.LiveServer"
       ]
-    },
-    "codespaces": {
-      "repositories": {
-        "*": {
-          "permissions": {
-            "contents": "write",
-            "administration": "write"
-          }
-        }
-      }
     }
   }
 }
